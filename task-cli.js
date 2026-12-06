@@ -1,1 +1,1 @@
-console.log("Hello Task Tracker");
+console.log(process.argv);
