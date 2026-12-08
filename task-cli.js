@@ -42,8 +42,36 @@ function listTasks(filter) {
         console.log(`[${t.id}] ${t.description} (${t.status})`);
     });
 }
+function updateTask(id, newDescription) {
+    const tasks = loadTasks();
+    const task = tasks.find((t) => t.id === id);
+
+    if (!task) {
+        console.log(`Task with ID ${id} not found.`);
+        return;
+    }
+
+    task.description = newDescription;
+    task.updatedAt = new Date().toISOString();
+    saveTasks(tasks);
+    console.log(`Task ${id} updated successfully.`);
+}
+
+function deleteTask(id) {
+    const tasks = loadTasks();
+    const remaining = tasks.filter((t) => t.id !== id);
+
+    if (remaining.length === tasks.length) {
+        console.log(`Task with ID ${id} not found.`);
+        return;
+    }
+
+    saveTasks(remaining);
+    console.log(`Task ${id} deleted successfully.`);
+}
 const command = process.argv[2];
 const input = process.argv[3];
+const extra = process.argv[4];
 
 if (command === "add") {
     if (!input) {
@@ -57,6 +85,20 @@ if (command === "add") {
         console.log("Invalid filter. Use: todo, in-progress or done.");
     } else {
         listTasks(input);
+    }
+} else if (command === "update") {
+    const id = Number(input);
+    if (!Number.isInteger(id) || !extra) {
+        console.log('Usage: node task-cli.js update <id> "new description"');
+    } else {
+        updateTask(id, extra);
+    }
+} else if (command === "delete") {
+    const id = Number(input);
+    if (!Number.isInteger(id)) {
+        console.log("Usage: node task-cli.js delete <id>");
+    } else {
+        deleteTask(id);
     }
 } else {
     console.log("Unknown command.");
