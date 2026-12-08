@@ -69,6 +69,20 @@ function deleteTask(id) {
     saveTasks(remaining);
     console.log(`Task ${id} deleted successfully.`);
 }
+function markTask(id, status) {
+    const tasks = loadTasks();
+    const task = tasks.find((t) => t.id === id);
+
+    if (!task) {
+        console.log(`Task with ID ${id} not found.`);
+        return;
+    }
+
+    task.status = status;
+    task.updatedAt = new Date().toISOString();
+    saveTasks(tasks);
+    console.log(`Task ${id} marked as ${status}.`);
+}
 const command = process.argv[2];
 const input = process.argv[3];
 const extra = process.argv[4];
@@ -99,6 +113,20 @@ if (command === "add") {
         console.log("Usage: node task-cli.js delete <id>");
     } else {
         deleteTask(id);
+    }
+} else if (command === "mark-in-progress") {
+    const id = Number(input);
+    if (!Number.isInteger(id)) {
+        console.log("Usage: node task-cli.js mark-in-progress <id>");
+    } else {
+        markTask(id, "in-progress");
+    }
+} else if (command === "mark-done") {
+    const id = Number(input);
+    if (!Number.isInteger(id)) {
+        console.log("Usage: node task-cli.js mark-done <id>");
+    } else {
+        markTask(id, "done");
     }
 } else {
     console.log("Unknown command.");
