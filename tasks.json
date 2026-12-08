@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": 1,
+    "description": "Buy groceries",
+    "status": "todo",
+    "createdAt": "2026-12-08T15:49:30.194Z",
+    "updatedAt": "2026-12-08T15:49:30.194Z"
+  },
+  {
+    "id": 2,
+    "description": "Study JavaScript",
+    "status": "todo",
+    "createdAt": "2026-12-08T15:49:35.959Z",
+    "updatedAt": "2026-12-08T15:49:35.959Z"
+  }
+]
