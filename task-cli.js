@@ -4,7 +4,7 @@ function loadTasks() {
     if (!fs.existsSync(FILE)) {
         fs.writeFileSync(FILE, "[]");
     }
-    const data = fs.readFileSync(FILE, "utf-8");
+    const data = fs.readFileSync(FILE, "utf8");
     return JSON.parse(data);
 }
 function saveTasks(tasks) {
