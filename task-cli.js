@@ -88,7 +88,7 @@ const input = process.argv[3];
 const extra = process.argv[4];
 
 if (command === "add") {
-    if (!input) {
+    if (!input || input.trim() === "") {
         console.log('Please give a description. Example: node task-cli.js add "Buy groceries"');
     } else {
         addTask(input);
@@ -102,7 +102,7 @@ if (command === "add") {
     }
 } else if (command === "update") {
     const id = Number(input);
-    if (!Number.isInteger(id) || !extra) {
+    if (!Number.isInteger(id) || !extra || extra.trim() === "") {
         console.log('Usage: node task-cli.js update <id> "new description"');
     } else {
         updateTask(id, extra);
